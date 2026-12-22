@@ -6,7 +6,7 @@
 
 The E-JUST Library System is a web-based application designed to support the daily activities of the E-JUST library.
 
-The system provides interfaces for students and librarians and includes functionality related to user authentication, book management, borrowing operations, and library administration.
+It provides interfaces and functionality for students and librarians, including user authentication, book management, borrowing operations, and library administration.
 
 ## 2. Team Members
 
@@ -29,10 +29,12 @@ The system provides interfaces for students and librarians and includes function
 - JavaScript
 - REST API architecture
 - Authentication and authorization middleware
+- JSON Web Tokens (JWT)
 
 ### Database
-- Database configuration and connection are implemented in the backend.
-- Required database dependencies are specified in `backend/package.json`.
+- MySQL
+- mysql2 Node.js driver
+- Database connection pooling
 
 ## 4. Main Features and Modules
 
@@ -42,7 +44,7 @@ The system provides interfaces for students and librarians and includes function
 - Book Management
 - Book Borrowing Management
 - Authentication and Role-Based Authorization
-- Backend API modules for Posts and Reports
+- Backend modules for Posts and Reports
 
 ## 5. Project Structure
 
@@ -52,10 +54,8 @@ E_JUST-Library-System/
 ├── frontend/
 │   ├── index.html
 │   ├── bg.jpg
-│   │
 │   ├── css/
 │   │   └── style.css
-│   │
 │   ├── js/
 │   │   ├── api.js
 │   │   ├── auth.js
@@ -67,7 +67,6 @@ E_JUST-Library-System/
 │   │   ├── profile.js
 │   │   ├── register.js
 │   │   └── session.js
-│   │
 │   └── pages/
 │       ├── books.html
 │       ├── borrowing.html
@@ -81,36 +80,13 @@ E_JUST-Library-System/
 │   ├── package.json
 │   ├── package-lock.json
 │   ├── .gitignore
-│   │
 │   └── src/
 │       ├── config/
 │       │   └── database.js
-│       │
 │       ├── controllers/
-│       │   ├── authController.js
-│       │   ├── bookController.js
-│       │   ├── borrowController.js
-│       │   ├── postController.js
-│       │   └── reportController.js
-│       │
 │       ├── middleware/
-│       │   ├── authMiddleware.js
-│       │   └── roleMiddleware.js
-│       │
 │       ├── models/
-│       │   ├── bookModel.js
-│       │   ├── borrowModel.js
-│       │   ├── postModel.js
-│       │   ├── reportModel.js
-│       │   └── userModel.js
-│       │
 │       ├── routes/
-│       │   ├── authRoutes.js
-│       │   ├── bookRoutes.js
-│       │   ├── borrowRoutes.js
-│       │   ├── postRoutes.js
-│       │   └── reportRoutes.js
-│       │
 │       └── index.js
 │
 └── README.md
@@ -118,24 +94,54 @@ E_JUST-Library-System/
 
 ## 6. Backend Setup
 
-Make sure Node.js and npm are installed.
+### Prerequisites
+- Node.js
+- npm
+- MySQL Server
 
-1. Open a terminal in the project directory.
-2. Navigate to the backend folder:
+### Installation
+
+Open a terminal in the project directory and navigate to the backend folder:
 
 ```bash
 cd backend
 ```
 
-3. Install the required dependencies:
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-4. Configure the required environment variables in a local `.env` file according to the backend configuration.
+### Environment Configuration
 
-5. Start the backend using the appropriate script defined in `backend/package.json`.
+Create a local `.env` file in the backend directory and configure the following database variables:
+
+```env
+DB_HOST=your_database_host
+DB_USER=your_database_username
+DB_PASSWORD=your_database_password
+DB_NAME=your_database_name
+DB_PORT=your_database_port
+```
+
+Replace the example values with your actual local MySQL configuration.
+
+Do not upload the `.env` file or database credentials to GitHub.
+
+### Running the Backend
+
+Start the application:
+
+```bash
+npm start
+```
+
+For development:
+
+```bash
+npm run dev
+```
 
 ## 7. Frontend
 
@@ -147,7 +153,9 @@ The main entry point is:
 frontend/index.html
 ```
 
-The frontend contains separate HTML pages, CSS styling, and JavaScript modules for the application's features.
+The frontend uses JavaScript modules to communicate with the backend API.
+
+The API base URL is currently configured in `frontend/js/api.js`.
 
 ## 8. GitHub Repository
 
