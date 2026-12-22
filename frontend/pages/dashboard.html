@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | E-JUST Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+  <a class="brand" href="dashboard.html">E-JUST Library</a>
+  <nav aria-label="Main">
+    <a href="dashboard.html" class="active">Home</a>
+    <a href="books.html">Books</a>
+    <a href="borrowing.html" data-role="student">Borrowing</a>
+<a href="librarian-borrowing.html" data-role="librarian">Manage Borrowing</a>
+<a href="profile.html">Profile</a>
+    <a href="#" data-logout>Log out</a>
+  </nav>
+</div>
+</header>
+<main>
+<div class="container">
+  <h1>Welcome back, <span data-user="name"></span></h1>
+  <p class="muted">Events and announcements from the library.</p>
+  <div class="split">
+    <section aria-labelledby="news"><h2 id="news">Announcements</h2><div id="posts"></div></section>
+    <aside><h2>Quick links</h2>
+      <div class="card">
+        <p><a href="books.html">Browse books</a></p>
+        <p><a href="profile.html">Your profile</a></p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card staff" data-role="librarian" style="margin-top:2rem" aria-labelledby="post">
+    <div class="panel-title">
+      <h2 id="post">Create or edit a post</h2>
+      <span class="badge warn">Librarian only</span></div>
+    
+<form id="post-form">
+  <div class="row">
+    <div class="field">
+      <label for="ptitle">Title</label>
+      <input id="ptitle" required>
+    </div>
+
+    <div class="field">
+      <label for="ptype">Post type</label>
+      <select id="ptype" required>
+        <option value="announcement">Announcement</option>
+        <option value="event">Event</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="pdate">Event date (optional)</label>
+    <input id="pdate" type="date">
+  </div>
+
+  <div class="field">
+    <label for="pdesc">Description</label>
+    <textarea id="pdesc" rows="4" required></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" id="post-save" type="submit">Publish post</button>
+    <button class="btn outline" id="post-cancel" type="button" hidden>Cancel edit</button>
+  </div>
+
+  <p id="msg" class="msg" role="alert"></p>
+</form>
+
+  </section>
+
+</div>
+</main>
+<footer class="site-footer">&copy; 2026 E-JUST Library System</footer>
+<script src="../js/api.js"></script>
+<script src="../js/session.js"></script>
+<script src="../js/posts.js"></script>
+</body>
+</html>

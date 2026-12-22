@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | E-JUST Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="auth"><div class="card">
+  <a class="brand" href="../index.html">E-JUST Library</a>
+  <h1>Log in</h1>
+  <form id="login-form" action="dashboard.html">
+    <div class="field">
+      <label id="role-label">I am a</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="role-label">
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="librarian"> Librarian / Admin</label>
+      </div>
+    </div>
+    <div class="field"><label for="email">University email</label><input id="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+    <p id="msg" class="msg" role="alert"></p>
+    <button class="btn" type="submit">Log in</button>
+    <div class="auth-links">
+      <a href="#" id="forgot">Forgot password?</a>
+      <a href="register.html">Sign up</a></div>
+  </form>
+
+</div></main>
+<script src="../js/api.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>

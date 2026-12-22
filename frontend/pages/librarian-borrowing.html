@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage Borrowing | E-JUST Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="dashboard.html">E-JUST Library</a>
+    <nav aria-label="Main">
+      <a href="dashboard.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="librarian-borrowing.html" class="active" data-role="librarian">Manage Borrowing</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" data-logout>Log out</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <h1>Manage Borrowing Requests</h1>
+  <p class="muted">Review student requests and manage borrowed books.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Book</th>
+          <th>Borrow date</th>
+          <th>Due date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="requests-body"></tbody>
+    </table>
+  </div>
+
+  <p id="msg" class="msg" role="alert"></p>
+</div>
+</main>
+
+<footer class="site-footer">&copy; 2026 E-JUST Library System</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/session.js"></script>
+<script src="../js/librarian-borrowing.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile | E-JUST Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="dashboard.html">E-JUST Library</a>
+  <nav aria-label="Main">
+    <a href="dashboard.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="borrowing.html" data-role="student">Borrowing</a>
+    <a href="profile.html" class="active">Profile</a>
+  </nav>
+</div></header>
+<main>
+<div class="container">
+  <section class="card profile-head">
+    <div class="avatar" aria-hidden="true" data-user="initials"></div>
+    <div>
+      <h1 style="margin:0" data-user="name"></h1>
+      <p class="muted" style="margin:0"><span data-user="role"></span> &middot; ID <span data-user="uid"></span></p>
+      <div class="btn-row">
+        <a class="btn" href="login.html" data-logout>Sign out</a>
+        <a class="btn outline" href="login.html" data-logout>Switch account</a>
+      </div>
+    </div>
+  </section>
+
+<section class="card" style="margin-top:1.5rem;max-width:520px">
+    <h2>Edit profile</h2>
+
+    <form id="profile-form">
+        <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required>
+        </div>
+
+        <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="dob">Date of birth</label>
+            <input id="dob" type="date" required>
+        </div>
+
+        <button class="btn" type="submit">Save changes</button>
+        <p id="profile-msg" class="msg" role="alert"></p>
+    </form>
+</section>
+
+  <section class="card" style="margin-top:1.5rem;max-width:520px">
+    <h2>Change password</h2>
+    <form id="pw-form">
+      <div class="field"><label for="old">Current password</label><input id="old" type="password" required autocomplete="current-password"></div>
+      <div class="field"><label for="new">New password</label><input id="new" type="password" minlength="8" required autocomplete="new-password"></div>
+      <div class="field"><label for="new2">Confirm new password</label><input id="new2" type="password" minlength="8" required autocomplete="new-password"></div>
+      <button class="btn" type="submit">Save password</button>
+      <p id="msg" class="msg" role="alert"></p>
+    </form>
+  </section>
+</div>
+</main>
+<footer class="site-footer">&copy; 2026 E-JUST Library System</footer>
+<script src="../js/api.js"></script>
+<script src="../js/session.js"></script>
+<script src="../js/profile.js"></script>
+</body>
+</html>

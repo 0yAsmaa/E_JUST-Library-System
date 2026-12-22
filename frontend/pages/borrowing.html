@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrowing | E-JUST Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+  <a class="brand" href="dashboard.html">E-JUST Library</a>
+  <nav aria-label="Main">
+    <a href="dashboard.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="borrowing.html" data-role="student" class="active">Borrowing</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+</div>
+</header>
+<main>
+<div class="container">
+  <h1>Request a book</h1>
+  <div class="split">
+    
+<form class="card" id="borrow-form" data-role="student">
+    <div class="field">
+        <label for="book">Book</label>
+        <select id="book" required></select>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <label for="from">Borrow from</label>
+            <input id="from" type="date" required>
+        </div>
+
+        <div class="field">
+            <label for="to">Return by</label>
+            <input id="to" type="date" required>
+        </div>
+    </div>
+
+    <button class="btn" type="submit">Send request</button>
+    <p id="msg" class="msg" role="alert"></p>
+</form>
+
+    <aside class="card"><h3>How it works</h3>
+      <p>A librarian reviews each request. You can borrow a book for up to 30 days, and follow the status below.</p></aside>
+  </div>
+  <h2 style="margin-top:2rem">Your requests</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Book</th><th>Borrow date</th><th>Return date</th><th>Status</th></tr></thead>
+    <tbody id="my-body"></tbody>
+  </table></div>
+</div>
+</main>
+<footer class="site-footer">&copy; 2026 E-JUST Library System</footer>
+<script src="../js/api.js"></script>
+<script src="../js/session.js"></script>
+<script src="../js/borrowing.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books | E-JUST Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+  <a class="brand" href="dashboard.html">E-JUST Library</a>
+  <nav aria-label="Main">
+    <a href="dashboard.html">Home</a>
+    <a href="books.html" class="active">Books</a>
+    <a href="borrowing.html" data-role="student">Borrowing</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+</div>
+</header>
+<main>
+<div class="container">
+  <h1>Books</h1>
+  <form class="filters" role="search" onsubmit="return false">
+    <div><label for="q">Search</label><input id="q" type="search" placeholder="Title or author"></div>
+    <div><label for="cat">Category</label><select id="cat"></select></div>
+  </form>
+  <div class="grid" id="book-grid"></div>
+  <dialog id="book-dialog"> 
+    <div id="dlg-body"></div>  
+    <form method="dialog" class="btn-row">  
+        <button class="btn">Close</button></form></dialog> 
+
+  
+<section class="staff card" data-role="librarian" style="margin-top:2.5rem">
+    <div class="panel-title">
+        <h2>Librarian tools</h2>
+        <span class="badge warn">Librarian only</span>
+    </div>
+
+    <h3>Add a new book</h3>
+
+    <form id="book-form">
+        <div class="row">
+            <div class="field">
+                <label for="book-title">Title</label>
+                <input id="book-title" required>
+            </div>
+
+            <div class="field">
+                <label for="book-author">Author</label>
+                <input id="book-author" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label for="book-isbn">ISBN</label>
+                <input id="book-isbn" required>
+            </div>
+
+            <div class="field">
+                <label for="book-category">Category</label>
+                <input id="book-category" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label for="book-quantity">Quantity</label>
+                <input id="book-quantity" type="number" min="0" required>
+            </div>
+
+            <div class="field">
+                <label for="book-reorder">Reorder level</label>
+                <input id="book-reorder" type="number" min="0" value="2" required>
+            </div>
+        </div>
+
+        <button class="btn" type="submit">Add book</button>
+        <p id="book-msg" class="msg" role="alert"></p>
+    </form>
+</section>
+
+</div>
+</main>
+<footer class="site-footer">&copy; 2026 E-JUST Library System</footer>
+<script src="../js/api.js"></script>
+<script src="../js/session.js"></script>
+<script src="../js/books.js"></script>
+</body>
+</html>
