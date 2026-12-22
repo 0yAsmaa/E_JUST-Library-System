@@ -4,7 +4,9 @@
 
 ## 1. Project Overview
 
-The E-JUST Library System is a web-based application designed to manage the daily activities of the E-JUST library. It provides functionalities for students and librarians, including user authentication, book management, borrowing operations, library registration, study room management, and administrative reports.
+The E-JUST Library System is a web-based application designed to support the daily activities of the E-JUST library.
+
+The system provides interfaces for students and librarians and includes functionality related to user authentication, book management, borrowing operations, and library administration.
 
 ## 2. Team Members
 
@@ -18,7 +20,7 @@ The E-JUST Library System is a web-based application designed to manage the dail
 - HTML5
 - CSS3
 - JavaScript
-- Flexbox and CSS Grid
+- CSS Flexbox and Grid
 - Responsive Web Design
 
 ### Backend
@@ -30,112 +32,131 @@ The E-JUST Library System is a web-based application designed to manage the dail
 
 ### Database
 - Database configuration and connection are implemented in the backend.
-- Database dependencies are listed in `backend/package.json`.
+- Required database dependencies are specified in `backend/package.json`.
 
-## 4. Main Project Features
+## 4. Main Features and Modules
 
 - User Login and Registration
-- Student and Librarian Home Pages
-- Library Registration Management
+- Student and Librarian Interfaces
+- User Profile Management
 - Book Management
 - Book Borrowing Management
-- Study Room Management
-- Library Registration Analysis
-- Books Analysis and Reports
 - Authentication and Role-Based Authorization
+- Backend API modules for Posts and Reports
 
 ## 5. Project Structure
 
 ```text
 E_JUST-Library-System/
 │
-├── Home page.html
-├── Login&Register.html
-├── Profile Page.html
-├── books.html
-├── borrowing.html
-├── books analysis.html
-├── Style.css
-├── auth.js
-├── books.js
-├── rooms.js
-├── README.md
+├── frontend/
+│   ├── index.html
+│   ├── bg.jpg
+│   │
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── js/
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   ├── books.js
+│   │   ├── borrowing.js
+│   │   ├── librarian-borrowing.js
+│   │   ├── login.js
+│   │   ├── posts.js
+│   │   ├── profile.js
+│   │   ├── register.js
+│   │   └── session.js
+│   │
+│   └── pages/
+│       ├── books.html
+│       ├── borrowing.html
+│       ├── dashboard.html
+│       ├── librarian-borrowing.html
+│       ├── login.html
+│       ├── profile.html
+│       └── register.html
 │
-└── backend/
-    ├── package.json
-    ├── package-lock.json
-    ├── .gitignore
-    │
-    └── src/
-        ├── config/
-        │   └── database.js
-        │
-        ├── controllers/
-        │   ├── authController.js
-        │   ├── bookController.js
-        │   ├── borrowController.js
-        │   ├── postController.js
-        │   └── reportController.js
-        │
-        ├── middleware/
-        │   ├── authMiddleware.js
-        │   └── roleMiddleware.js
-        │
-        ├── models/
-        │   ├── bookModel.js
-        │   ├── borrowModel.js
-        │   ├── postModel.js
-        │   ├── reportModel.js
-        │   └── userModel.js
-        │
-        ├── routes/
-        │   ├── authRoutes.js
-        │   ├── bookRoutes.js
-        │   ├── borrowRoutes.js
-        │   ├── postRoutes.js
-        │   └── reportRoutes.js
-        │
-        └── index.js
+├── backend/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .gitignore
+│   │
+│   └── src/
+│       ├── config/
+│       │   └── database.js
+│       │
+│       ├── controllers/
+│       │   ├── authController.js
+│       │   ├── bookController.js
+│       │   ├── borrowController.js
+│       │   ├── postController.js
+│       │   └── reportController.js
+│       │
+│       ├── middleware/
+│       │   ├── authMiddleware.js
+│       │   └── roleMiddleware.js
+│       │
+│       ├── models/
+│       │   ├── bookModel.js
+│       │   ├── borrowModel.js
+│       │   ├── postModel.js
+│       │   ├── reportModel.js
+│       │   └── userModel.js
+│       │
+│       ├── routes/
+│       │   ├── authRoutes.js
+│       │   ├── bookRoutes.js
+│       │   ├── borrowRoutes.js
+│       │   ├── postRoutes.js
+│       │   └── reportRoutes.js
+│       │
+│       └── index.js
+│
+└── README.md
 ```
 
 ## 6. Backend Setup
 
-Make sure Node.js is installed.
+Make sure Node.js and npm are installed.
 
-Open a terminal inside the backend directory:
+1. Open a terminal in the project directory.
+2. Navigate to the backend folder:
 
 ```bash
 cd backend
 ```
 
-Install the required dependencies:
+3. Install the required dependencies:
 
 ```bash
 npm install
 ```
 
-Configure the environment variables in a local `.env` file according to the backend configuration.
+4. Configure the required environment variables in a local `.env` file according to the backend configuration.
 
-Start the backend:
+5. Start the backend using the appropriate script defined in `backend/package.json`.
 
-```bash
-npm start
+## 7. Frontend
+
+The frontend source code is located in the `frontend/` directory.
+
+The main entry point is:
+
+```text
+frontend/index.html
 ```
 
-For development:
+The frontend contains separate HTML pages, CSS styling, and JavaScript modules for the application's features.
 
-```bash
-npm run dev
-```
+## 8. GitHub Repository
 
-## 7. GitHub Repository
+The complete project source code is available at:
 
-The complete project source code is available here:
+[ E-JUST Library System – GitHub Repository ](https://github.com/0yAsmaa/E_JUST-Library-System)
 
-**GitHub:** https://github.com/0yAsmaa/E_JUST-Library-System
-
-The repository contains the frontend implementation and backend source code.
+The repository contains both the frontend implementation and backend source code.
 
 ---
 
-**E-JUST Library System – CNC 111 Web Programming Project**
+**E-JUST Library System – CNC 111 Project**
